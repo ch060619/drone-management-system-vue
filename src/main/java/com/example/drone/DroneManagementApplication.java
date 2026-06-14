@@ -24,6 +24,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 })
 public class DroneManagementApplication {
 
+    /**
+     * 启动无人机信息管理系统.
+     *
+     * @param args 命令行参数
+     */
     public static void main(String[] args) {
         SpringApplication.run(DroneManagementApplication.class, args);
     }

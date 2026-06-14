@@ -72,7 +72,8 @@ public class MySQLAdapter implements DatabaseAdapter {
         try {
             dataSource.init();
             logger.info("MySQL 数据源初始化成功");
-        } catch (SQLException e) {
+        }
+        catch (SQLException e) {
             logger.error("MySQL 数据源初始化失败", e);
             throw new RuntimeException("无法初始化 MySQL 数据源", e);
         }

@@ -2,12 +2,10 @@ package com.example.drone.repository.adapter;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Component;
 import org.sqlite.SQLiteDataSource;
 
 import javax.sql.DataSource;
+import java.io.File;
 
 /**
  * SQLite 数据库适配器实现.
@@ -54,6 +52,7 @@ public class SQLiteAdapter implements DatabaseAdapter {
     @Override
     public DataSource getDataSource() {
         logger.info("初始化 SQLite 数据源，数据库路径: {}", dbPath);
+        ensureDatabaseDirectoryExists();
         
         SQLiteDataSource dataSource = new SQLiteDataSource();
         dataSource.setUrl("jdbc:sqlite:" + dbPath);
@@ -63,6 +62,16 @@ public class SQLiteAdapter implements DatabaseAdapter {
         
         logger.info("SQLite 数据源初始化成功");
         return dataSource;
+    }
+
+    private void ensureDatabaseDirectoryExists() {
+        File databaseFile = new File(dbPath);
+        File parentDirectory = databaseFile.getParentFile();
+        if (parentDirectory != null
+                && !parentDirectory.exists()
+                && !parentDirectory.mkdirs()) {
+            throw new IllegalStateException("无法创建 SQLite 数据库目录: " + parentDirectory);
+        }
     }
     
     /**
@@ -111,7 +120,8 @@ public class SQLiteAdapter implements DatabaseAdapter {
                 "END");
             
             logger.info("SQLite 数据库表结构初始化成功");
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             logger.warn("SQLite 数据库初始化失败（可能已存在）: {}", e.getMessage());
         }
     }

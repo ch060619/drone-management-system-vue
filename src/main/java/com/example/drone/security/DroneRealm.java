@@ -85,7 +85,8 @@ public class DroneRealm extends AuthorizingRealm {
         if ("admin".equals(username)) {
             roles.add("admin");
             logger.debug("用户 {} 拥有管理员角色", username);
-        } else if ("user".equals(username)) {
+        }
+        else if ("user".equals(username)) {
             roles.add("user");
             logger.debug("用户 {} 拥有普通用户角色", username);
         }
@@ -131,7 +132,8 @@ public class DroneRealm extends AuthorizingRealm {
         String password = null;
         if ("admin".equals(username)) {
             password = "ADMIN_PASSWORD_PLACEHOLDER";
-        } else if ("user".equals(username)) {
+        }
+        else if ("user".equals(username)) {
             password = "USER_PASSWORD_PLACEHOLDER";
         }
 

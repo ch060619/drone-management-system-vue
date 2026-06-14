@@ -34,7 +34,7 @@
         <druid.version>1.2.8</druid.version>
         <sqlite-jdbc.version>3.36.0.3</sqlite-jdbc.version>
         <mysql-connector.version>8.0.28</mysql-connector.version>
-        <lombok.version>1.18.22</lombok.version>
+        <lombok.version>1.18.46</lombok.version>
 
         <!-- 插件版本 -->
         <maven-checkstyle-plugin.version>3.3.1</maven-checkstyle-plugin.version>
@@ -229,6 +229,9 @@
                     <plugin>
                         <groupId>com.github.spotbugs</groupId>
                         <artifactId>spotbugs-maven-plugin</artifactId>
+                        <configuration>
+                            <excludeFilterFile>config/spotbugs/exclude.xml</excludeFilterFile>
+                        </configuration>
                         <executions>
                             <execution>
                                 <id>spotbugs-verify</id>
@@ -331,6 +334,9 @@
                     <plugin>
                         <groupId>com.github.spotbugs</groupId>
                         <artifactId>spotbugs-maven-plugin</artifactId>
+                        <configuration>
+                            <excludeFilterFile>config/spotbugs/exclude.xml</excludeFilterFile>
+                        </configuration>
                         <executions>
                             <execution>
                                 <id>spotbugs-verify</id>
@@ -340,7 +346,6 @@
                                 </goals>
                                 <configuration>
                                     <failOnError>false</failOnError>
-                                    <excludeFilterFile>config/spotbugs/exclude.xml</excludeFilterFile>
                                 </configuration>
                             </execution>
                         </executions>
@@ -396,6 +401,8 @@
                                     <goal>check</goal>
                                 </goals>
                                 <configuration>
+                                    <!-- NVD service failures should not turn the optional scan into a hard CI failure. -->
+                                    <failOnError>false</failOnError>
                                     <!-- CVSS 评分 ≥ 7（高危/严重）时阻断构建 -->
                                     <failBuildOnCVSS>7</failBuildOnCVSS>
                                     <!-- 报告输出格式 -->

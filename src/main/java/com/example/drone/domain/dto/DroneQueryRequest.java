@@ -67,7 +67,10 @@ public class DroneQueryRequest {
      * @return 页码
      */
     public Integer getPageNum() {
-        return pageNum == null || pageNum < 1 ? 1 : pageNum;
+        if (pageNum == null || pageNum.compareTo(1) < 0) {
+            return Integer.valueOf(1);
+        }
+        return pageNum;
     }
 
     /**
@@ -76,6 +79,9 @@ public class DroneQueryRequest {
      * @return 每页数量
      */
     public Integer getPageSize() {
-        return pageSize == null || pageSize < 1 ? 20 : pageSize;
+        if (pageSize == null || pageSize.compareTo(1) < 0) {
+            return Integer.valueOf(20);
+        }
+        return pageSize;
     }
 }

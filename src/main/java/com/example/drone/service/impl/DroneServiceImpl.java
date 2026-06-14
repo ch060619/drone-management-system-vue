@@ -75,7 +75,8 @@ public class DroneServiceImpl implements DroneService {
         LocalDate purchaseDate;
         try {
             purchaseDate = LocalDate.parse(request.getPurchaseDate(), DATE_FORMATTER);
-        } catch (DateTimeParseException e) {
+        }
+        catch (DateTimeParseException e) {
             log.error("购买日期格式错误: {}", request.getPurchaseDate(), e);
             throw new InvalidParameterException("购买日期格式错误，必须为 yyyy-MM-dd");
         }
@@ -84,7 +85,8 @@ public class DroneServiceImpl implements DroneService {
         DroneStatus status;
         try {
             status = DroneStatus.valueOf(request.getStatus());
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e) {
             log.error("无效的状态值: {}", request.getStatus(), e);
             throw new InvalidParameterException("无效的状态值: " + request.getStatus());
         }
@@ -240,7 +242,8 @@ public class DroneServiceImpl implements DroneService {
             try {
                 LocalDate purchaseDate = LocalDate.parse(request.getPurchaseDate(), DATE_FORMATTER);
                 droneBuilder.purchaseDate(purchaseDate);
-            } catch (DateTimeParseException e) {
+            }
+            catch (DateTimeParseException e) {
                 log.error("购买日期格式错误: {}", request.getPurchaseDate(), e);
                 throw new InvalidParameterException("购买日期格式错误，必须为 yyyy-MM-dd");
             }
@@ -249,7 +252,8 @@ public class DroneServiceImpl implements DroneService {
             try {
                 DroneStatus status = DroneStatus.valueOf(request.getStatus());
                 droneBuilder.status(status);
-            } catch (IllegalArgumentException e) {
+            }
+            catch (IllegalArgumentException e) {
                 log.error("无效的状态值: {}", request.getStatus(), e);
                 throw new InvalidParameterException("无效的状态值: " + request.getStatus());
             }

@@ -9,10 +9,10 @@
       - 每条排除规则必须附有注释，说明排除原因和对应的代码场景
       - 新增排除规则时，请遵循以下格式：
           <Match>
-              <!-- 排除原因：说明为什么这是误报 -->
-              <!-- 影响范围：说明哪些类/方法受影响 -->
+              排除原因：说明为什么这是误报
+              影响范围：说明哪些类/方法受影响
               <Bug pattern="BUG_PATTERN_CODE"/>
-              <Class name="com.example.YourClass"/>  <!-- 可选：限定到具体类 -->
+              <Class name="com.example.YourClass"/>
           </Match>
 
     SpotBugs Bug Pattern 参考：
@@ -25,11 +25,7 @@
       SE_BAD_FIELD       — 不可序列化的字段（Serializable 类中）
       DM_DEFAULT_ENCODING — 使用平台默认字符集
 -->
-<FindBugsFilter
-    xmlns="https://github.com/spotbugs/filter/3.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0
-                        https://raw.githubusercontent.com/spotbugs/spotbugs/master/spotbugs/etc/findbugsfilter.xsd">
+<FindBugsFilter>
 
     <!-- ================================================================
          排除类别 1：Lombok 生成代码的误报
@@ -61,6 +57,13 @@
         <Bug pattern="EI_EXPOSE_REP2"/>
         <!-- 匹配 Lombok Builder 内部类的方法 -->
         <Class name="~.*\$.*Builder"/>
+    </Match>
+
+    <Match>
+        <!-- Page DTO 的 Lombok @AllArgsConstructor 存储列表引用，保持 DTO 原有语义 -->
+        <Bug pattern="EI_EXPOSE_REP2"/>
+        <Class name="com.example.drone.domain.dto.Page"/>
+        <Method name="&lt;init&gt;"/>
     </Match>
 
     <!-- ================================================================
@@ -126,6 +129,15 @@
         <Class name="~.*TestData.*"/>
     </Match>
 
+    <!--
+        Spring 构造器注入会将容器管理的 Bean 保存到 final 字段中。
+        这些依赖不是调用方可变业务数据，EI_EXPOSE_REP2 在这里属于误报。
+    -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+        <Class name="~.*(Controller|ServiceImpl)"/>
+    </Match>
+
     <!-- ================================================================
          排除类别 4：其他已知误报（按需添加）
 
@@ -133,10 +145,10 @@
            如需添加新的排除规则，请复制以下模板并填写：
 
            <Match>
-               <!-- 排除原因：[说明为什么这是误报，而不是真实 Bug] -->
-               <!-- 影响范围：[说明哪些类/方法/包受影响] -->
-               <!-- 添加日期：[YYYY-MM-DD] -->
-               <!-- 添加人：[@username] -->
+               排除原因：[说明为什么这是误报，而不是真实 Bug]
+               影响范围：[说明哪些类/方法/包受影响]
+               添加日期：[YYYY-MM-DD]
+               添加人：[@username]
                <Bug pattern="[BUG_PATTERN_CODE]"/>
                <Class name="com.example.your.ClassName"/>
            </Match>

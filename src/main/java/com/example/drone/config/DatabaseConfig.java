@@ -102,10 +102,12 @@ public class DatabaseConfig {
         if ("sqlite".equalsIgnoreCase(databaseType)) {
             SQLiteAdapter adapter = new SQLiteAdapter(sqlitePath);
             dataSource = adapter.getDataSource();
-        } else if ("mysql".equalsIgnoreCase(databaseType)) {
+        }
+        else if ("mysql".equalsIgnoreCase(databaseType)) {
             MySQLAdapter adapter = new MySQLAdapter(mysqlUrl, mysqlUsername, mysqlPassword, mysqlDriverClassName);
             dataSource = adapter.getDataSource();
-        } else {
+        }
+        else {
             throw new IllegalArgumentException("不支持的数据库类型: " + databaseType);
         }
         
